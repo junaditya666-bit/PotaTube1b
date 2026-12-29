@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function myName(name) { return request.auth.token.email == name + '@potatube.app'; }
+    function validMsg() {
+      return request.resource.data.uid == request.auth.uid
+        && myName(request.resource.data.name)
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 500;
+    }
+    match /usernames/{name} {
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && myName(name);
+    }
+    match /users/{uid}/{kind}/{id} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+    match /global/{msg} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validMsg();
+    }
+    match /comments/{video}/items/{msg} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validMsg();
+    }
+    match /dms/{room} {
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      allow create, update: if signedIn() && request.auth.uid in room.split('_')
+        && request.resource.data.members == room.split('_');
+      match /messages/{msg} {
+        allow read: if signedIn() && request.auth.uid in room.split('_');
+        allow create: if signedIn() && request.auth.uid in room.split('_') && validMsg();
+      }
+    }
+  }
+}
