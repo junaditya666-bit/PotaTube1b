@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "466409459956",
+    "project_id": "potatube-hg",
+    "storage_bucket": "potatube-hg.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:466409459956:android:b8777d79fdf8ac037acea1",
+        "android_client_info": {
+          "package_name": "com.potatube.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDyFpEhTeBWFgY3l_0he7vNjlEhaoECqWQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
